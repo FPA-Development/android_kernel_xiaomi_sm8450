@@ -1976,6 +1976,9 @@ static void goodix_set_gesture_work(struct work_struct *work)
 		goto exit;
 	}
 
+	if (atomic_read(&core_data->irq_enabled))
+		hw_ops->irq_enable(core_data, false);
+
 	res = hw_ops->reset(core_data, GOODIX_NORMAL_RESET_DELAY_MS);
 	if (res) {
 		ts_err("reset failed during gesture works");
@@ -1987,7 +1990,7 @@ static void goodix_set_gesture_work(struct work_struct *work)
 		ts_err("failed enter gesture mode");
 		goto exit;
 	} else {
-		ts_err("enter gesture mode");
+		ts_info("enter gesture mode");
 	}
 	hw_ops->irq_enable(core_data, true);
 
